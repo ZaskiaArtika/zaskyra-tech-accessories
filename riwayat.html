@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Pesanan | Zaskyra</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="images/logo.png" alt="Logo Zaskyra">
+        <div>
+            <h2>ZASKYRA</h2>
+            <span>TECH ACCESSORIES</span>
+        </div>
+    </div>
+
+    <nav class="nav-menu">
+        <a href="index.html">Beranda</a>
+        <a href="produk.html">Produk</a>
+        <a href="keranjang.html">Keranjang</a>
+        <a href="pesanan.html">Pesanan</a>
+        <a href="riwayat.html" class="active">Riwayat</a>
+    </nav>
+</header>
+
+<main class="history-page">
+
+    <section class="page-banner">
+        <h1>Riwayat Pesanan</h1>
+        <p>Lihat semua pesanan yang pernah kamu buat di Zaskyra.</p>
+    </section>
+
+    <section class="history-section">
+        <div class="history-heading">
+            <h2>Daftar Pesanan</h2>
+            <p>Berikut adalah riwayat transaksi kamu.</p>
+        </div>
+
+        <div id="history-list"></div>
+
+        <div id="empty-history" class="empty-cart" style="display:none;">
+            <h3>Belum Ada Pesanan</h3>
+            <p>Kamu belum melakukan transaksi di Zaskyra.</p>
+            <a href="produk.html" class="btn-primary">
+                Mulai Belanja
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <h3>ZASKYRA</h3>
+    <p>Upgrade Your Gadget, Elevate Your Style.</p>
+    <p>&copy; 2026 Zaskyra. All Rights Reserved.</p>
+</footer>
+
+<script src="js/notifikasi.js"></script>
+<script src="js/riwayat.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang | Zaskyra</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Zaskyra Logo">
+            </a>
+
+            <nav>
+                <a href="index.html">Beranda</a>
+                <a href="produk.html">Produk</a>
+                <a href="keranjang.html" class="active">Keranjang</a>
+                <a href="pesanan.html">Pesanan</a>
+                <a href="riwayat.html">Riwayat</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Judul Halaman -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Keranjang Belanja</h1>
+            <p>Periksa kembali produk pilihanmu sebelum melanjutkan pesanan.</p>
+        </div>
+    </section>
+
+    <!-- Isi Keranjang -->
+    <main class="container cart-section">
+
+        <div class="cart-layout">
+
+            <div class="cart-items">
+                <h2>Produk Pilihanmu</h2>
+
+                <div id="cart-list">
+                    <!-- Produk keranjang ditampilkan melalui JavaScript -->
+                </div>
+
+                <div id="empty-cart" style="display: none;">
+                    <h3>Keranjang masih kosong</h3>
+                    <p>Yuk, temukan aksesori gadget favoritmu!</p>
+                    <a href="produk.html" class="btn-primary">
+                        Lihat Produk
+                    </a>
+                </div>
+            </div>
+
+            <!-- Ringkasan Belanja -->
+            <div class="cart-summary">
+                <h2>Ringkasan Belanja</h2>
+
+                <div class="summary-row">
+                    <span>Total Produk</span>
+                    <span id="total-items">0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Total Harga</span>
+                    <strong id="total-price">Rp0</strong>
+                </div>
+
+                <hr>
+
+                <div class="summary-row grand-total">
+                    <span>Total Pembayaran</span>
+                    <strong id="grand-total">Rp0</strong>
+                </div>
+
+                <button id="checkout-btn" class="btn-primary" disabled>
+                    Lanjutkan Pesanan
+                </button>
+
+                <a href="produk.html" class="continue-shopping">
+                    ← Lanjut Belanja
+                </a>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <h3>ZASKYRA</h3>
+            <p>Upgrade Your Gadget, Elevate Your Style.</p>
+            <p>© 2026 Zaskyra. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/notifikasi.js"></script>
+    <script src="js/keranjang.js"></script>
+
+</body>
+</html>

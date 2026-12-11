@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Produk | Zaskyra</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Logo Zaskyra">
+                <span>Zaskyra</span>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="index.html">Beranda</a>
+                <a href="produk.html" class="active">Produk</a>
+                <a href="keranjang.html">Keranjang</a>
+                <a href="pesanan.html">Pesanan</a>
+                <a href="riwayat.html">Riwayat</a>
+            </nav>
+
+            <a href="keranjang.html" class="nav-button">
+                Keranjang Belanja
+            </a>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- PAGE TITLE -->
+        <section class="page-banner">
+            <div class="container">
+                <span class="section-label">KOLEKSI ZASKYRA</span>
+
+                <h1>Temukan Produk Favoritmu</h1>
+
+                <p>
+                    Berbagai pilihan aksesoris gadget untuk
+                    melengkapi kebutuhan dan gaya sehari-harimu.
+                </p>
+
+                <div class="breadcrumb">
+                    <a href="index.html">Beranda</a>
+                    <span>/</span>
+                    <span>Produk</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PRODUCT CATALOG -->
+        <section class="catalog-section">
+            <div class="container">
+
+                <div class="catalog-heading">
+                    <div>
+                        <h2>Katalog Produk</h2>
+                        <p>Pilih aksesoris gadget sesuai kebutuhanmu.</p>
+                    </div>
+
+                    <span class="product-count" id="product-count">
+                        0 Produk
+                    </span>
+                </div>
+
+
+                <!-- SEARCH AND FILTER -->
+                <div class="catalog-tools">
+
+                    <div class="search-box">
+                        <span>🔍</span>
+
+                        <input
+                            type="text"
+                            id="search-product"
+                            placeholder="Cari nama produk..."
+                        >
+                    </div>
+
+                    <div class="filter-box">
+                        <label for="category-filter">Kategori:</label>
+
+                        <select id="category-filter">
+                            <option value="Semua">Semua Produk</option>
+                            <option value="Charger">Charger</option>
+                            <option value="Headset">Headset</option>
+                            <option value="Casing">Casing</option>
+                            <option value="Kabel Data">Kabel Data</option>
+                            <option value="Powerbank">Powerbank</option>
+                            <option value="Tempered Glass">Tempered Glass</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-box">
+                        <label for="sort-product">Urutkan:</label>
+
+                        <select id="sort-product">
+                            <option value="default">Terbaru</option>
+                            <option value="termurah">Harga Terendah</option>
+                            <option value="termahal">Harga Tertinggi</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <!-- CATEGORY SHORTCUT -->
+                <div class="category-filter">
+
+                    <button class="filter-btn active" data-category="Semua">
+                        Semua
+                    </button>
+
+                    <button class="filter-btn" data-category="Charger">
+                        Charger
+                    </button>
+
+                    <button class="filter-btn" data-category="Headset">
+                        Headset
+                    </button>
+
+                    <button class="filter-btn" data-category="Casing">
+                        Casing
+                    </button>
+
+                    <button class="filter-btn" data-category="Kabel Data">
+                        Kabel Data
+                    </button>
+
+                    <button class="filter-btn" data-category="Powerbank">
+                        Powerbank
+                    </button>
+
+                    <button class="filter-btn" data-category="Tempered Glass">
+                        Tempered Glass
+                    </button>
+
+                </div>
+
+
+                <!-- PRODUCT LIST -->
+                <div class="product-grid" id="product-list">
+
+                    <p>Memuat produk...</p>
+
+                </div>
+
+
+                <!-- EMPTY MESSAGE -->
+                <div class="empty-product" id="empty-product" hidden>
+                    <div>🔎</div>
+
+                    <h3>Produk tidak ditemukan</h3>
+
+                    <p>
+                        Coba gunakan kata kunci atau kategori lainnya.
+                    </p>
+
+                    <button type="button" id="reset-filter" class="btn-primary">
+                        Lihat Semua Produk
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+                <h2>Zaskyra.</h2>
+
+                <p>
+                    Your Gadget, Your Style.
+                    Temukan aksesoris gadget favoritmu
+                    hanya di Zaskyra.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Navigasi</h3>
+                <a href="index.html">Beranda</a>
+                <a href="produk.html">Produk</a>
+                <a href="keranjang.html">Keranjang</a>
+                <a href="pesanan.html">Pesanan</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Kategori</h3>
+                <a href="produk.html?kategori=Charger">Charger</a>
+                <a href="produk.html?kategori=Headset">Headset</a>
+                <a href="produk.html?kategori=Casing">Casing</a>
+                <a href="produk.html?kategori=Powerbank">Powerbank</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; 2026 Zaskyra Tech Accessories.
+                All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/notifikasi.js"></script>
+<script src="js/produk.js"></script>
+</body>
+</html>

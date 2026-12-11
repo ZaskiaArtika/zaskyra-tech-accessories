@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesanan | Zaskyra</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Zaskyra Logo">
+            </a>
+
+            <nav>
+                <a href="index.html">Beranda</a>
+                <a href="produk.html">Produk</a>
+                <a href="keranjang.html">Keranjang</a>
+                <a href="pesanan.html" class="active">Pesanan</a>
+                <a href="riwayat.html">Riwayat</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Judul Halaman -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Formulir Pesanan</h1>
+            <p>Lengkapi data diri dan alamat pengiriman untuk menyelesaikan pesananmu.</p>
+        </div>
+    </section>
+
+    <!-- Form Pesanan -->
+    <main class="container order-section">
+
+        <div class="order-layout">
+
+            <div class="order-form-container">
+
+                <h2>Data Pembeli</h2>
+
+                <form id="order-form">
+
+                    <div class="form-group">
+                        <label for="customer-name">Nama Lengkap</label>
+                        <input
+                            type="text"
+                            id="customer-name"
+                            placeholder="Masukkan nama lengkap"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customer-phone">Nomor HP</label>
+                        <input
+                            type="tel"
+                            id="customer-phone"
+                            placeholder="Contoh: 081234567890"
+                            pattern="08[0-9]{8,11}"
+                            title="Masukkan nomor HP yang diawali 08 dan terdiri dari 10-13 digit"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customer-email">Email</label>
+                        <input
+                            type="email"
+                            id="customer-email"
+                            placeholder="Masukkan alamat email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customer-address">Alamat Pengiriman</label>
+                        <textarea
+                            id="customer-address"
+                            rows="4"
+                            placeholder="Masukkan alamat lengkap"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="payment-method">Metode Pembayaran</label>
+
+                        <select id="payment-method" required>
+                            <option value="">Pilih metode pembayaran</option>
+                            <option value="Transfer Bank">Transfer Bank</option>
+                            <option value="COD">Bayar di Tempat (COD)</option>
+                            <option value="E-Wallet">E-Wallet</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        Buat Pesanan
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- Ringkasan Pesanan -->
+            <div class="order-summary">
+
+                <h2>Ringkasan Pesanan</h2>
+
+                <div id="order-product-list">
+                    <!-- Daftar produk ditampilkan melalui JavaScript -->
+                </div>
+
+                <hr>
+
+                <div class="summary-row">
+                    <span>Total Produk</span>
+                    <span id="order-total-items">0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Total Pembayaran</span>
+                    <strong id="order-total-price">Rp0</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <h3>ZASKYRA</h3>
+            <p>Upgrade Your Gadget, Elevate Your Style.</p>
+            <p>© 2026 Zaskyra. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/notifikasi.js"></script>
+    <script src="js/pesanan.js"></script>
+
+</body>
+</html>
