@@ -1,7 +1,6 @@
 
 /* =================================
-   ZASKYRA - STYLE CSS
-   Lavender & White Theme
+   GENERAL
 ================================= */
 
 * {
@@ -10,522 +9,357 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
+html,
 body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
     font-family: 'Poppins', sans-serif;
-    background: #FFFFFF;
-    color: #302342;
-    line-height: 1.6;
+    color: #55434c;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button,
-input,
-select,
-textarea {
-    font-family: inherit;
+:root {
+    --pink: #d63384;
+    --pink-dark: #b8256d;
+    --pink-light: #fce4ec;
+    --pink-soft: #fff5f8;
+    --white: #ffffff;
+    --text: #55434c;
 }
 
 /* =================================
    NAVBAR
 ================================= */
 
-header {
-    width: 100%;
-    background: #FFFFFF;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 3px 15px rgba(48, 35, 66, 0.07);
-}
-
 .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
-    min-height: 80px;
-    padding: 12px 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
+    z-index: 1000;
+    padding: 15px 0;
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
 }
 
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-}
-
-.logo img {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
-    display: block;
-}
-
-.logo span {
-    color: #7653A6;
-    font-size: 22px;
+.navbar-brand {
+    font-size: 23px;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    color: var(--pink) !important;
 }
 
-.nav-menu {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 35px;
-    list-style: none;
+.navbar-brand span {
+    color: #f48fb1;
 }
 
-.nav-menu li {
-    list-style: none;
-}
-
-.nav-menu a {
-    color: #302342;
+.nav-link {
+    color: var(--text) !important;
     font-size: 14px;
     font-weight: 500;
+    margin-left: 15px;
     transition: 0.3s;
 }
 
-.nav-menu a:hover {
-    color: #B99ADD;
+.nav-link:hover,
+.nav-link.active {
+    color: var(--pink) !important;
 }
 
 /* =================================
-   TOMBOL
+   HORIZONTAL PAGE
 ================================= */
 
-.btn,
-button {
-    cursor: pointer;
-    border: none;
-    transition: 0.3s;
-}
-
-.btn-primary {
-    display: inline-block;
-    padding: 12px 25px;
-    background: #7653A6;
-    color: #FFFFFF;
-    border-radius: 10px;
-    font-weight: 600;
-}
-
-.btn-primary:hover {
-    background: #60418D;
-    transform: translateY(-2px);
-}
-
-/* =================================
-   HERO SECTION
-================================= */
-
-.hero {
-    min-height: 470px;
-    padding: 65px 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-    background: #F8F7FC;
-}
-
-.hero-content,
-.hero-text {
-    flex: 1;
-}
-
-.hero h1 {
-    color: #302342;
-    font-size: 42px;
-    line-height: 1.3;
-    margin-bottom: 18px;
-}
-
-.hero p {
-    color: #746A80;
-    font-size: 15px;
-    margin-bottom: 25px;
-    max-width: 500px;
-}
-
-.hero-image {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.hero-image img {
+.page-wrapper {
+    position: relative;
     width: 100%;
-    max-width: 520px;
-    max-height: 350px;
-    object-fit: contain;
-    object-position: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.page-section {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    padding: 110px 8% 50px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #fff5f8,
+        #ffffff,
+        #fce4ec
+    );
+
+    transform: translateX(100%);
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        transform 0.7s ease,
+        opacity 0.7s ease;
+}
+
+.page-section.active {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+.page-section.exit-left {
+    transform: translateX(-100%);
+    opacity: 0;
 }
 
 /* =================================
-   SECTION UMUM
+   BERANDA
 ================================= */
 
-.section {
-    padding: 65px 7%;
+#home {
+    background:
+        radial-gradient(circle at 85% 20%, #fce4ec 0, transparent 25%),
+        linear-gradient(135deg, #fff5f8, #ffffff);
 }
 
-.section-title {
-    text-align: center;
-    margin-bottom: 35px;
+#home .row {
+    min-height: calc(100vh - 160px);
 }
 
-.section-title h2 {
-    font-size: 28px;
-    color: #302342;
-    margin-bottom: 8px;
-}
-
-.section-title p {
-    color: #81768D;
-    font-size: 14px;
-}
-
-/* =================================
-   KEUNGGULAN
-================================= */
-
-.benefit-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.benefit-card {
-    background: #FFFFFF;
-    padding: 28px 22px;
-    text-align: center;
-    border: 1px solid #EEE8F6;
-    border-radius: 15px;
-    box-shadow: 0 5px 18px rgba(48, 35, 66, 0.04);
-}
-
-.benefit-card h3 {
-    color: #7653A6;
-    margin-bottom: 8px;
-}
-
-.benefit-card p {
-    color: #81768D;
+.text-pink {
+    color: var(--pink);
+    letter-spacing: 3px;
     font-size: 13px;
 }
 
-/* =================================
-   KATEGORI
-================================= */
-
-.category-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+#home h1 {
+    font-size: 43px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #44313b;
 }
 
-.category-card {
-    padding: 25px;
-    text-align: center;
-    background: #F8F7FC;
-    border-radius: 15px;
-    border: 1px solid #EEE8F6;
-    transition: 0.3s;
+#home h1 span {
+    color: var(--pink);
 }
 
-.category-card:hover {
-    transform: translateY(-5px);
-    background: #E8DDF8;
+#home h4 {
+    font-size: 20px;
+    color: #a56b86;
+    margin-top: 15px;
 }
 
-.category-card h3 {
-    color: #7653A6;
-    font-size: 16px;
+#home p:not(.text-pink) {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #75616b;
+    max-width: 520px;
 }
 
-/* =================================
-   PRODUK
-================================= */
+/* FOTO PROFIL */
 
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-}
-
-.product-card {
-    background: #FFFFFF;
-    border: 1px solid #EEE8F6;
-    border-radius: 15px;
+.profile-placeholder {
+    width: 270px;
+    height: 320px;
+    margin: auto;
+    border-radius: 45% 45% 20px 20px;
     overflow: hidden;
-    box-shadow: 0 4px 15px rgba(48, 35, 66, 0.05);
-    transition: 0.3s;
+    background: var(--pink-light);
+    border: 8px solid white;
+    box-shadow: 0 15px 40px rgba(214, 51, 132, 0.15);
 }
 
-.product-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 22px rgba(48, 35, 66, 0.1);
-}
-
-.product-card img {
+.profile-placeholder img {
     width: 100%;
-    height: 200px;
-    padding: 12px;
-    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
     object-position: center;
-    background: #F8F7FC;
     display: block;
 }
 
-.product-info {
-    padding: 16px;
+/* TOMBOL */
+
+.btn-pink {
+    display: inline-block;
+    background: var(--pink);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.3s;
 }
 
-.product-info h3 {
-    color: #302342;
-    font-size: 15px;
-    margin-bottom: 7px;
+.btn-pink:hover {
+    background: var(--pink-dark);
+    color: white;
+    transform: translateY(-3px);
 }
 
-.product-info p {
-    color: #81768D;
-    font-size: 12px;
-    margin-bottom: 8px;
+/* =================================
+   JUDUL SECTION
+================================= */
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
 }
 
-.product-info .price {
-    color: #7653A6;
+.section-title h2 {
+    color: var(--pink);
+    font-size: 32px;
     font-weight: 700;
-    font-size: 16px;
-    margin-bottom: 12px;
-}
-
-.product-info button {
-    width: 100%;
-    padding: 10px;
-    border-radius: 8px;
-    background: #7653A6;
-    color: #FFFFFF;
-    font-weight: 600;
-}
-
-.product-info button:hover {
-    background: #60418D;
-}
-
-/* =================================
-   BANNER HALAMAN
-================================= */
-
-.page-banner {
-    padding: 45px 7%;
-    background: #F8F7FC;
-    text-align: center;
-}
-
-.page-banner h1 {
-    color: #7653A6;
-    font-size: 30px;
-    margin-bottom: 8px;
-}
-
-.page-banner p {
-    color: #81768D;
-    font-size: 14px;
-}
-
-/* =================================
-   FILTER PRODUK
-================================= */
-
-.product-filter {
-    padding: 30px 7%;
-}
-
-.product-filter input,
-.product-filter select {
-    padding: 12px 15px;
-    border: 1px solid #DDD3E9;
-    border-radius: 9px;
-    outline: none;
-    background: #FFFFFF;
-    color: #302342;
-    margin: 5px;
-}
-
-.product-filter input:focus,
-.product-filter select:focus {
-    border-color: #B99ADD;
-}
-
-.filter-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 18px;
-}
-
-.filter-btn {
-    padding: 9px 17px;
-    background: #F0EAF8;
-    color: #7653A6;
-    border-radius: 20px;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-    background: #7653A6;
-    color: #FFFFFF;
-}
-
-#product-count {
-    margin: 15px 0;
-    color: #81768D;
-    font-size: 14px;
-}
-
-/* =================================
-   PROMO
-================================= */
-
-.promo {
-    margin: 30px 7%;
-    padding: 35px;
-    text-align: center;
-    background: #E8DDF8;
-    border-radius: 18px;
-}
-
-.promo h2 {
-    color: #7653A6;
     margin-bottom: 10px;
 }
 
-.promo p {
-    color: #5D4D70;
-    margin-bottom: 18px;
+.section-title p {
+    color: #907b85;
+    font-size: 14px;
 }
 
 /* =================================
-   KERANJANG
+   TENTANG SAYA
 ================================= */
 
-.cart-layout {
-    padding: 40px 7%;
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 25px;
-    align-items: start;
-}
-
-.cart-items,
-.cart-summary {
-    background: #FFFFFF;
-    border: 1px solid #EEE8F6;
-    border-radius: 15px;
-    padding: 22px;
-    box-shadow: 0 4px 15px rgba(48, 35, 66, 0.04);
-}
-
-.cart-summary h3 {
-    color: #7653A6;
-    margin-bottom: 18px;
-}
-
-.cart-summary p {
-    margin: 12px 0;
-    display: flex;
-    justify-content: space-between;
-}
-
-.cart-summary button {
-    width: 100%;
-    margin-top: 15px;
-    padding: 12px;
-    border-radius: 9px;
-    background: #7653A6;
-    color: #FFFFFF;
+#about h3 {
+    color: var(--pink);
+    font-size: 23px;
     font-weight: 600;
+    margin-bottom: 18px;
 }
 
-.cart-summary button:hover {
-    background: #60418D;
+#about p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #75616b;
+}
+
+.about-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(214, 51, 132, 0.08);
+    border-left: 5px solid var(--pink);
+}
+
+.about-card p {
+    margin-bottom: 15px;
+}
+
+.about-card p:last-child {
+    margin-bottom: 0;
 }
 
 /* =================================
-   PESANAN
+   KEMAMPUAN
 ================================= */
 
-.order-layout {
-    padding: 40px 7%;
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 25px;
-    align-items: start;
+.skill-card {
+    background: white;
+    padding: 25px 18px;
+    border-radius: 18px;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 5px 20px rgba(214, 51, 132, 0.07);
+    transition: 0.3s;
 }
 
-.order-form-container,
-.order-summary {
+.skill-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(214, 51, 132, 0.13);
+}
+
+.skill-card h5 {
+    color: var(--pink);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.skill-card p {
+    color: #85727c;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* =================================
+   PORTOFOLIO
+================================= */
+
+.project-card {
+    background: white;
     padding: 25px;
-    background: #FFFFFF;
-    border: 1px solid #EEE8F6;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(48, 35, 66, 0.04);
+    border-radius: 18px;
+    height: 100%;
+    box-shadow: 0 5px 20px rgba(214, 51, 132, 0.07);
+    transition: 0.3s;
+    border-bottom: 4px solid transparent;
 }
 
-.order-form-container h2,
-.order-summary h2 {
-    color: #7653A6;
-    margin-bottom: 20px;
+.project-card:hover {
+    transform: translateY(-7px);
+    border-bottom-color: var(--pink);
+    box-shadow: 0 12px 25px rgba(214, 51, 132, 0.13);
 }
 
-.order-form-container label {
-    display: block;
-    margin: 12px 0 6px;
+.project-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--pink-light);
+    color: var(--pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.project-card h5 {
+    color: var(--pink);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: #85727c;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =================================
+   KONTAK
+================================= */
+
+.contact-card {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(214, 51, 132, 0.10);
+}
+
+.form-label {
+    color: #69535e;
     font-size: 14px;
     font-weight: 500;
 }
 
-.order-form-container input,
-.order-form-container select,
-.order-form-container textarea {
-    width: 100%;
+.form-control {
+    border: 1px solid #f2c8d9;
+    border-radius: 10px;
     padding: 12px;
-    border: 1px solid #DDD3E9;
-    border-radius: 9px;
-    outline: none;
+    font-size: 13px;
 }
 
-.order-form-container input:focus,
-.order-form-container select:focus,
-.order-form-container textarea:focus {
-    border-color: #B99ADD;
-}
-
-.order-form-container button {
-    width: 100%;
-    margin-top: 20px;
-    padding: 13px;
-    border-radius: 9px;
-    background: #7653A6;
-    color: #FFFFFF;
-    font-weight: 600;
-}
-
-.order-form-container button:hover {
-    background: #60418D;
+.form-control:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.10);
 }
 
 /* =================================
@@ -533,39 +367,47 @@ button {
 ================================= */
 
 footer {
-    background: #302342;
-    color: #FFFFFF;
-    padding: 35px 7%;
-    text-align: center;
-    margin-top: 50px;
+    color: #987c8b;
+    font-size: 13px;
+    padding: 15px;
 }
 
-footer p {
-    color: #E8DDF8;
-    font-size: 13px;
+/* =================================
+   SCROLLBAR
+================================= */
+
+.page-section::-webkit-scrollbar {
+    width: 6px;
+}
+
+.page-section::-webkit-scrollbar-thumb {
+    background: #edb3cc;
+    border-radius: 10px;
 }
 
 /* =================================
    RESPONSIVE TABLET
 ================================= */
 
-@media (max-width: 992px) {
-    .product-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .hero h1 {
-        font-size: 34px;
-    }
+@media (max-width: 991px) {
 
     .navbar {
-        padding-left: 4%;
-        padding-right: 4%;
+        padding: 12px 0;
     }
 
-    .nav-menu {
-        gap: 20px;
+    .nav-link {
+        margin-left: 0;
+        padding: 10px;
     }
+
+    #home h1 {
+        font-size: 35px;
+    }
+
+    .page-section {
+        padding: 105px 5% 40px;
+    }
+
 }
 
 /* =================================
@@ -573,352 +415,142 @@ footer p {
 ================================= */
 
 @media (max-width: 768px) {
-    .navbar {
-        padding: 12px 5%;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
+
+    .page-section {
+        padding: 100px 20px 35px;
     }
 
-    .logo {
-        justify-content: center;
-    }
-
-    .logo img {
-        width: 42px;
-        height: 42px;
-    }
-
-    .logo span {
-        font-size: 19px;
-    }
-
-    .nav-menu {
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px 22px;
-    }
-
-    .nav-menu a {
-        font-size: 13px;
-    }
-
-    .hero {
-        flex-direction: column;
+    #home .row {
+        min-height: auto;
+        padding-top: 30px;
+        padding-bottom: 30px;
         text-align: center;
-        padding: 45px 6%;
     }
 
-    .hero h1 {
+    #home h1 {
         font-size: 29px;
     }
 
-    .hero p {
+    #home h4 {
+        font-size: 17px;
+    }
+
+    #home p:not(.text-pink) {
+        font-size: 13px;
         margin-left: auto;
         margin-right: auto;
     }
 
-    .hero-image img {
-        max-height: 260px;
+    .profile-placeholder {
+        width: 190px;
+        height: 230px;
+        margin-top: 20px;
     }
 
-    .benefit-grid,
-    .category-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .section-title h2 {
+        font-size: 26px;
     }
 
-    .product-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
+    .section-title {
+        margin-bottom: 30px;
     }
 
-    .cart-layout,
-    .order-layout {
-        grid-template-columns: 1fr;
-        padding: 25px 5%;
+    .about-card,
+    .contact-card {
+        padding: 22px;
     }
 
-    .section {
-        padding: 45px 5%;
+    .skill-card,
+    .project-card {
+        padding: 20px;
     }
 
-    .page-banner {
-        padding: 35px 5%;
+    #about h3 {
+        font-size: 20px;
     }
+
 }
 
 /* =================================
-   RESPONSIVE HP KECIL
+   HP KECIL
 ================================= */
 
-@media (max-width: 480px) {
-    .benefit-grid,
-    .category-grid {
-        grid-template-columns: 1fr;
-    }
+@media (max-width: 400px) {
 
-    .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .product-card img {
-        height: 150px;
-    }
-
-    .product-info {
-        padding: 12px;
-    }
-
-    .product-info h3 {
-        font-size: 13px;
-    }
-
-    .product-info .price {
-        font-size: 14px;
-    }
-
-    .hero h1 {
+    #home h1 {
         font-size: 25px;
+    }
+
+    .profile-placeholder {
+        width: 165px;
+        height: 200px;
     }
 
     .section-title h2 {
         font-size: 23px;
     }
 
-    .promo {
-        margin: 20px 5%;
-        padding: 25px 15px;
-    }
 }
 
-/* POPUP NOTIFIKASI ZASKYRA */
-.popup-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(48, 35, 66, 0.55);
-    z-index: 99999;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
 
-.popup-overlay.active {
-    display: flex;
-}
-
-.popup-box {
-    background: #FFFFFF;
-    width: 100%;
-    max-width: 390px;
-    padding: 32px 25px;
-    border-radius: 22px;
-    text-align: center;
-    box-shadow: 0 15px 45px rgba(48, 35, 66, 0.2);
-    animation: popupMasuk 0.25s ease;
-}
-
-.popup-icon {
-    width: 72px;
-    height: 72px;
+.contact-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    background: #fce4ec;
+    color: #d63384;
     border-radius: 50%;
-    background: #E8DDF8;
-    color: #7653A6;
     display: flex;
+    align-items: center;
     justify-content: center;
-    align-items: center;
-    font-size: 38px;
-    font-weight: bold;
-    margin: 0 auto 18px;
+    font-size: 32px;
 }
 
-.popup-box h2 {
-    color: #302342;
-    font-size: 22px;
-    margin-bottom: 10px;
+.contact-card h3 {
+    color: #d63384;
+    font-weight: 700;
+    margin-bottom: 15px;
 }
 
-.popup-box p {
-    color: #81768D;
+.contact-card p {
+    color: #85727c;
+    line-height: 1.8;
+}
+
+.email-address {
+    margin-top: 25px;
+    color: #d63384;
     font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 22px;
+    font-weight: 500;
 }
 
-.popup-button {
-    border: none;
-    background: #7653A6;
-    color: #FFFFFF;
-    padding: 12px 25px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s;
-}
 
-.popup-button:hover {
-    background: #60418D;
-    transform: translateY(-2px);
-}
-
-@keyframes popupMasuk {
-    from {
-        opacity: 0;
-        transform: scale(0.9);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-/* HALAMAN RIWAYAT PESANAN */
-
-.history-page {
-    background: #F8F7FC;
-    min-height: 70vh;
-    padding-bottom: 60px;
-}
-
-.history-section {
-    max-width: 1000px;
-    margin: 40px auto;
-    padding: 0 20px;
-}
-
-.history-heading {
-    margin-bottom: 25px;
-}
-
-.history-heading h2 {
-    color: #302342;
-    margin-bottom: 8px;
-}
-
-.history-heading p {
-    color: #81768D;
-}
-
-.history-card {
-    background: #FFFFFF;
-    border-radius: 18px;
-    padding: 25px;
-    margin-bottom: 22px;
-    box-shadow: 0 5px 20px rgba(48, 35, 66, 0.07);
-}
-
-.history-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    border-bottom: 1px solid #E8DDF8;
-    padding-bottom: 18px;
-}
-
-.history-label {
-    color: #81768D;
-    font-size: 12px;
-}
-
-.history-card-header h3 {
-    color: #7653A6;
-    font-size: 17px;
-    margin-top: 5px;
-}
-
-.history-status {
-    background: #E8DDF8;
-    color: #7653A6;
-    padding: 8px 13px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.history-date {
-    color: #81768D;
-    font-size: 13px;
-    margin: 17px 0;
-}
-
-.history-products {
-    border-bottom: 1px solid #E8DDF8;
-    padding-bottom: 15px;
-}
-
-.history-product,
-.history-payment,
-.history-total {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 12px;
-    font-size: 14px;
-}
-
-.history-product span,
-.history-payment span,
-.history-total span {
-    color: #81768D;
-}
-
-.history-product strong,
-.history-payment strong {
-    color: #302342;
-    text-align: right;
-}
-
-.history-total {
-    padding-top: 15px;
-    margin-top: 15px;
-    border-top: 1px solid #E8DDF8;
-    font-weight: 600;
-}
-
-.history-total strong {
-    color: #7653A6;
-    font-size: 17px;
-}
-
-.history-detail-btn {
-    margin-top: 12px;
-    border: none;
-    background: #E8DDF8;
-    color: #7653A6;
-    padding: 11px 18px;
-    border-radius: 9px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.history-detail-btn:hover {
-    background: #B99ADD;
-    color: white;
-}
-
-.history-customer {
-    margin-top: 18px;
-    padding: 18px;
-    background: #F8F7FC;
-    border-radius: 12px;
-    color: #81768D;
-    font-size: 13px;
-    line-height: 2;
-}
-
-@media (max-width: 600px) {
-    .history-card {
-        padding: 18px;
+/* Perbaikan tampilan gambar keranjang di HP */
+@media screen and (max-width: 600px) {
+    .cart-item {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
     }
 
-    .history-product,
-    .history-payment,
-    .history-total {
-        font-size: 12px;
+    .cart-item > img {
+        width: 75px !important;
+        height: 75px !important;
+        max-width: 75px !important;
+        object-fit: contain;
+        flex: 0 0 75px;
+    }
+
+    .cart-item-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .cart-item-right {
+        width: 100%;
+        margin-top: 5px;
+        text-align: right;
     }
 }
+
