@@ -935,3 +935,55 @@ footer p {
         flex-shrink: 0;
     }
 }
+
+
+/* PERBAIKAN UKURAN GAMBAR KERANJANG */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #EEE8F6;
+}
+
+.cart-item > img {
+    width: 90px !important;
+    height: 90px !important;
+    max-width: 90px;
+    object-fit: contain;
+    flex-shrink: 0;
+    background: #F8F7FC;
+    border-radius: 10px;
+}
+
+.cart-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-right {
+    text-align: right;
+}
+
+@media (max-width: 600px) {
+    .cart-item {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .cart-item > img {
+        width: 75px !important;
+        height: 75px !important;
+        max-width: 75px;
+    }
+
+    .cart-item-info {
+        flex: 1;
+    }
+
+    .cart-item-right {
+        width: 100%;
+        text-align: right;
+    }
+}
+
